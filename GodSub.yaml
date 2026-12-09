@@ -1,0 +1,45 @@
+mixed-port: 7890
+mode: rule
+
+proxies:
+  - name: 'HK-01'
+    type: vless
+    server: 172.64.149.142
+    port: 443
+    uuid: ed3a953c-78ab-4503-991f-e2c4c2360fe2
+    alterId: 0
+    cipher: auto
+    udp: true
+    flow: null
+    encryption: none
+    tls: true
+    skip-cert-verify: false
+    servername: hk5-cdn.xyn.lgbt
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /0e188904-0919-4ce7-b017-a83dfd14f308
+      headers:
+        Host: hk5-cdn.xyn.lgbt
+
+
+        
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies: ["HK-01","ID-01", DIRECT]
+
+rules:
+  - DOMAIN-SUFFIX,mycompany.com,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  
+  - DOMAIN-SUFFIX,xiaohongshu.com,PROXY
+  - DOMAIN-KEYWORD,xiaohongshu,PROXY
+  
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,bilibili.com,DIRECT
+  
+  - GEOIP,CN,DIRECT
+  
+  - MATCH,PROXY
