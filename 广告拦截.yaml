@@ -1,14 +1,3 @@
-# Clash 广告域名屏蔽配置（自包含版，即导即用）
-# 数据来源：https://github.com/soteria-nou/domain-list/blob/master/ads.txt
-# 已收录 7424 个域名，全部转为 DOMAIN-SUFFIX + REJECT（同时命中其子域名）
-#
-# 用法一：直接导入本文件即可工作（屏蔽广告域名，其余流量直连，无需代理节点）
-# 用法二：把下方「广告域名屏蔽」段整体复制到你现有配置的 rules 最前面
-#
-# 注意：
-#  1. REJECT 规则必须放在 MATCH 兜底规则之前；要放行某域名，把放行规则写在 REJECT 段之前
-#  2. TUN 模式下建议开启 sniffer（HTTP/TLS 嗅探），否则部分请求只看到 IP 会漏掉域名规则
-#  3. 需要挂自己的节点时，补齐 proxies / proxy-groups，并把末尾 MATCH,DIRECT 改成你的策略组
 
 port: 7890
 socks-port: 7891
@@ -26,7 +15,6 @@ proxy-groups:
       - DIRECT
 
 rules:
-  # 局域网 / 本机域名放行（可按需添加白名单，务必写在 REJECT 之前）
   - DOMAIN-SUFFIX,local,DIRECT
 
   # ===== 广告域名屏蔽（7424 条） =====
@@ -7456,5 +7444,4 @@ rules:
   - 'DOMAIN-SUFFIX,zzamwyjmikk.com,REJECT'
   - 'DOMAIN-SUFFIX,zzymvbnjepmly.website,REJECT'
 
-  # ===== 兜底 =====
   - MATCH,DIRECT
